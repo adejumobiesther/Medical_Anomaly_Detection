@@ -1,0 +1,17 @@
+{
+  "references": [
+    {
+      "reference_id": "cms_medicare_part_b_2024",
+      "name": "CMS Medicare Part B 2024",
+      "source_format": "one CMS Provider & Service CSV",
+      "peer_dimensions": ["provider_type", "entity_type", "state"],
+      "minimum_peer_size": 10,
+      "supported_views": [
+        "Service Billing Pattern",
+        "Service Utilization Pattern",
+        "Financial Payment Pattern"
+      ],
+      "deployment_behavior": "The CMS CSV is processed once into a reusable artifact. API users upload only the target CSV."
+    }
+  ]
+}
