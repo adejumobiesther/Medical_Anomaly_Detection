@@ -1,0 +1,25 @@
+{
+  "default_reference_id": "cms_medicare_part_b_2024",
+  "references": [
+    {
+      "reference_id": "cms_medicare_part_b_2024",
+      "name": "CMS Medicare Part B 2024",
+      "type": "built_in",
+      "enabled": true,
+      "artifact_path": "cms_medicare_part_b_2024.joblib",
+      "description": "CMS Medicare Part B 2024 provider and service population.",
+      "peer_dimensions": [
+        "provider_type",
+        "entity_type",
+        "state"
+      ],
+      "minimum_peer_size": 10,
+      "supported_views": [
+        "Service Billing Pattern",
+        "Service Utilization Pattern",
+        "Financial Payment Pattern"
+      ],
+      "payment_basis": "Medicare payment"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: medsync-api
+    runtime: python
+    plan: standard
+    buildCommand: pip install -r requirements.txt
+    startCommand: python scripts/bootstrap_reference.py && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.5"
+      - key: MEDSYNC_REFERENCE_ARTIFACT
+        value: /tmp/medsync/cms_medicare_part_b_2024.joblib
+      - key: MEDSYNC_REFERENCE_URL
+        sync: false
+      - key: MEDSYNC_REFERENCE_SHA256
+        sync: false
+      - key: MEDSYNC_API_KEY
+        sync: false
+      - key: MEDSYNC_CORS_ORIGINS
+        value: "*"
+      - key: MEDSYNC_MAX_UPLOAD_MB
+        value: "50"
+      - key: MEDSYNC_MAX_OUTPUT_ROWS
+        value: "1000"

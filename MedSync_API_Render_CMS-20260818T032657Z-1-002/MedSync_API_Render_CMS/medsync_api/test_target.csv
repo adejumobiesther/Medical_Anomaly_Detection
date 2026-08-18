@@ -1,0 +1,4 @@
+npi,provider_type,entity_type,state,hcpcs_code,total_services,total_beneficiaries,total_beneficiary_days,avg_submitted_charge,avg_medicare_allowed_amount,avg_medicare_payment_amount,avg_medicare_standardized_amount
+9990000001,Cardiology,I,TX,99213,900,200,250,220,95,76,73
+9990000001,Cardiology,I,TX,99214,1400,220,300,310,130,104,99
+9990000001,Cardiology,I,TX,93000,700,180,210,180,72,57,54

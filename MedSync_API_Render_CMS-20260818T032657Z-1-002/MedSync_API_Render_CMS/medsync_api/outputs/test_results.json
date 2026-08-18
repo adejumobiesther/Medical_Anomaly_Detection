@@ -1,0 +1,123 @@
+{
+  "reference": {
+    "artifact_schema_version": 3,
+    "reference_id": "cms_medicare_part_b_2024",
+    "name": "CMS Medicare Part B 2024",
+    "source": "Copy of PHY_R26_P05_V10_D24_Prov_Svc.csv",
+    "built_at_utc": "2026-08-17T20:31:02.839128+00:00",
+    "minimum_peer_size": 10,
+    "peer_dimensions": [
+      "provider_type",
+      "entity_type",
+      "state"
+    ],
+    "n_reference_rows": 9781673,
+    "n_reference_providers": 1207473,
+    "n_peer_groups": 4951,
+    "n_eligible_peer_groups": 3507,
+    "n_view1_reference_providers": 1202291,
+    "n_view2_reference_providers": 1202291,
+    "n_view3_reference_providers": 1202291,
+    "build_runtime": {
+      "python": "3.12.13",
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "scikit_learn": "1.8.0"
+    },
+    "scoring_note": "Scores represent anomaly relative to CMS peers, not probability of fraud."
+  },
+  "input": {
+    "row_count": 3,
+    "provider_count": 1,
+    "columns_recognized": [
+      "npi",
+      "provider_type",
+      "entity_type",
+      "state",
+      "hcpcs_code",
+      "total_services",
+      "total_beneficiaries",
+      "total_beneficiary_days",
+      "avg_submitted_charge",
+      "avg_medicare_allowed_amount",
+      "avg_medicare_payment_amount",
+      "avg_medicare_standardized_amount"
+    ],
+    "available_views": [
+      "service_billing",
+      "service_utilization",
+      "financial_payment"
+    ],
+    "unavailable_views": {}
+  },
+  "results": [
+    {
+      "npi": "9990000001",
+      "provider_type": "Cardiology",
+      "entity_type": "I",
+      "state": "TX",
+      "peer_group": "Cardiology||I||TX",
+      "priority_rank": 1.0,
+      "overall_risk_score": 0.566502313913758,
+      "n_valid_views": 3,
+      "service_billing_score": 0.05228388777435099,
+      "service_utilization_score": 0.9644391711830403,
+      "financial_payment_score": 0.6827838827838828,
+      "views": {
+        "service_billing": {
+          "name": "Service Billing Pattern",
+          "valid": true,
+          "invalid_reason": null,
+          "score": 0.05228388777435099,
+          "peer_size": 1364,
+          "js_divergence": 0.4971657383509423,
+          "zero_peer_code_service_share": 0.0,
+          "top_unusual_codes": [
+            {
+              "hcpcs_code": "99214",
+              "target_service_share": 0.4666666666666667,
+              "cms_peer_service_share": 0.17112766206264496
+            },
+            {
+              "hcpcs_code": "99213",
+              "target_service_share": 0.3,
+              "cms_peer_service_share": 0.042056839913129807
+            },
+            {
+              "hcpcs_code": "93000",
+              "target_service_share": 0.23333333333333334,
+              "cms_peer_service_share": 0.09591616690158844
+            }
+          ]
+        },
+        "service_utilization": {
+          "name": "Service Utilization Pattern",
+          "valid": true,
+          "invalid_reason": null,
+          "score": 0.9644391711830403,
+          "peer_size": 1364,
+          "total_services": 3000,
+          "sum_service_beneficiaries": 600,
+          "total_beneficiary_days": 760,
+          "services_per_summed_beneficiary": 5.0,
+          "beneficiary_days_per_summed_beneficiary": 1.2666666666666666,
+          "peer_z_scores": {
+            "log_total_services": 0.4672491378507687,
+            "log_services_per_summed_beneficiary": 4.092946615633512,
+            "log_beneficiary_days_per_summed_beneficiary": -0.31652935640129554
+          }
+        },
+        "financial_payment": {
+          "name": "Financial Payment Pattern",
+          "valid": true,
+          "invalid_reason": null,
+          "score": 0.6827838827838828,
+          "peer_size": 1364,
+          "payment_to_charge_ratio": 0.3349604221635884,
+          "allowed_to_charge_ratio": 0.41939313984168863,
+          "payment_to_charge_peer_percentile": 0.8413919413919414
+        }
+      }
+    }
+  ]
+}
